@@ -65,8 +65,7 @@ jobs:
       run: |
         poetry install -vvv
         if [ "${{ matrix.python-version }}" = "3.10" ]; then
-          grep -v "grimoirelab-sortinghat" requirements_dev.txt > /tmp/requirements-compatible.txt
-          poetry run pip install -r /tmp/requirements-compatible.txt
+          poetry run pip check
         else
           poetry run pip install -r requirements_dev.txt
         fi
